@@ -1,0 +1,159 @@
+---
+title: "MGCB_33500 -- Lab 01: Prerequisites"
+subtitle: "Setting up in preparation for next week"
+author: Dee Ruttenberg 
+date: Jan. 8, 2027
+output: html_document
+---
+# Dependencies 
+
+```{r, echo=FALSE}
+install.packages("tidyverse")
+```
+# Goals of our Labs
+
+The central aim of this course, as discussed in lecture, is to provide you with the tools you need to perform quantitative data analysis in biology. To do this, it is important that every biologist pick up a range of skills in data science. Data science is the integration of domain knowledge (in our case, knowledge from the biosciences) with methods in statistics and computing.  In biology, successful data science requires the integration of [four skills](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.1002195):
+*Data Acquisition
+*Storage
+*Distribution
+*Analysis
+Many of you are already budding experts in acquiring your data; don't forget that! This class will be focusing on these other three skills, with our main focus being on data analysis. The goal of the 7 labs we will be doing together is to develop your skills using Github and R to store, organize, and analyze your data.  We will be using Classroom50 to organize our labs (a tool I have not used before, so please bear with me!). Our hope is that over the course of these lectures, you will develop experience analyzing a range of biological data, and hopefully be able to apply these experiences to the data sets you're working on in your rotations and beyond.
+
+# Why GitHub?
+
+While 100% of survey respondents indicated having familiarity with R, only 25% indicated having familiarity with a version control tool like github.  I want to take a brief moment to explain why this matters. While the main focus of our course will be on data analysis, we believe that, now more than ever, it's important to not just think about how you're analyzing your data, but how you're storing and organizing your data too. However, so much less time is spent teaching students how to organize their data.  A widely accepted framework for data organization is known as the FAIR Principles:
+*Findability
+*Accessibility
+*Interoperability
+*Reusability
+When scientists strive to ensure that their data is transparent and reproducible, they leverage the best resource they have: each other.  We also think that it makes them more thoughtful and organized scientists. While developing FAIR data will not be a major component of the the class, we hope that by doing your assignments on a Github repository, you will be able to evaluate how data is stored and organized, and apply those same principles to datasets of your own.
+
+## GitHub
+
+If you haven't already, you'll need to create an account on GitHub. You can do that at [https://github.com/join](https://github.com/join).
+
+## GitHub Desktop
+
+You'll want to connect your global repository on GitHub to the local repository on your computer.  The best way to do this is through GitHub Desktop, which can be downloaded at [https://desktop.github.com/download/](https://desktop.github.com/download/)
+
+### Classroom50
+
+#### Accepting the assignment
+
+Each assignment will be given to you as a github repository via Classroom50. When you accept the assignment, it will create a global private repository (only visible to MGCB_33500 staff and yourself) that you can use. Once you have that repository, you can clone it to your local machine and start working on it.
+
+#### Working on the repository
+
+For each assignment, we will provide you an assignment document, input data sets, and two folders (output, scripts) for you to put your answers in. Your assignment will be to generate the output data based on the input datasets. Feel free to edit your repository however best works for you! 
+
+# R Example (Adapted from Justin Bois)
+
+There are countless resources available on how to do pretty much everything in R, including [data analysis](https://r4ds.hadley.nz/) and [visualization](https://ggplot2-book.org/).  We won't provide an in-depth guide to the syntax of R here, we'll simply show an applied example. We'll use the [Palmer Penguin](https://allisonhorst.github.io/palmerpenguins/) data set, showing measurements of three different species of penguins acquired at the Palmer Station in Antarctica 2007 and 2009 by Kristen Gorman.  
+
+```{r}
+file = "input/penguins_subset.csv"
+penguins <- read.csv(file)
+head(penguins)
+```
+Already, we can see a few issues. The first is that our first row is different from all of the others, because we are specifying two variables in the columns.  But the more insidious issue is that rows do not represent one individual.  Rather, they represent a set of measurements for a Gentoo penguin, a set of measurements for a Adelie penguin, as well as those of a Chinstrap penguin. This will cause most of our favorite tools in R to work poorly. When doing data visualization or data analysis in R, it helps to convert your data into a tidy format.  This [means](https://vita.had.co.nz/papers/tidy-data.pdf):
+*1. Each variable forms a column.
+*2. Each observation forms a row.
+*3. Each type of observational unit forms a table.
+
+To fix this, we need to instead read the first two columns as a single variable delimited by `__`, then convert the data to long form using `tidyr`, separating the species and the 4 variables. 
+```{r}
+library(tidyr)
+headers <- read.csv(file, header = FALSE, nrows = 2)
+column_names <- paste(
+  unlist(headers[1,]),
+  unlist(headers[2,]),
+  sep = "__"
+)
+penguins <- read.csv(
+  file, header = FALSE, skip = 2,
+  col.names = column_names, check.names = FALSE
+)
+
+penguins_tidy <- pivot_longer(
+  penguins,
+  cols = everything(),
+  names_to = c("species", ".value"),
+  names_sep = "__"
+)
+
+```
+
+Much better! Note that this data is three times londer now.
+
+Once the data has been converted into the tidy format, it's easy to do statistics on it:
+
+```{r}
+library(dplyr)
+penguins_tidy %>%
+  group_by(species) %>%
+  summarize(flipper_length_mean = mean(flipper_length_mm, na.rm = TRUE))
+```
+
+Or even do statistics on a filtered subset of it:
+
+```{r}
+t.test(
+  bill_depth_mm  ~ species,
+  data = filter(penguins_tidy, species %in% c("Adelie", "Chinstrap"))
+)
+
+model <- lm(body_mass_g ~ bill_length_mm, data = filter(penguins_tidy, species %in% c("Gentoo")))
+summary(model)
+```
+
+Finally, you can use ggplot to visualize the tidy dataset
+
+```{r}
+library(tidyverse)
+ggplot(data = penguins_tidy, aes(x = bill_depth_mm, y = species)) +
+  geom_boxplot()
+
+ggplot(data = penguins_tidy, aes(x = body_mass_g, y = bill_length_mm)) +
+  geom_point()
+```
+
+ggplot works by adding composable elements on top of each other when making a graph -- this makes it easy to both add elements to the document and highlight different aspects of the data set
+
+```{r}
+library(tidyverse)
+ggplot(data = penguins_tidy, aes(x = bill_depth_mm, y = species)) +
+  geom_boxplot() + 
+  labs(x = "Bill Depth (mm)", y = "Species") +
+  theme_bw(base_size = 14)
+
+ggplot(data = penguins_tidy, aes(x = body_mass_g, y = bill_length_mm)) +
+  geom_point(aes(color=flipper_length_mm))
+
+ggplot(data = penguins_tidy, aes(x = body_mass_g, y = bill_length_mm)) +
+  geom_point() + 
+  facet_grid(~ species)
+```
+
+For your homework, you can even save these files into output:
+
+```{r}
+ggplot(data = penguins_tidy, aes(x = body_mass_g, y = bill_length_mm)) +
+  geom_point(aes(color=flipper_length_mm))
+ggsave("output/ExamplePlot.pdf", width = 6, height = 4)
+```
+There is a ton more you can do with ggplot, which I will leave you to explore on your own.
+
+# Question 1
+
+Modify the above plot:
+   * Color the boxes based on species instead of flipper length.
+   * Convert body mass from grams to kilograms
+   * Edit the colors of species to black, grey, and orange.
+   * Add a title.
+   * Rotate x-axis labels by 90 degrees and adjust their size for readability.
+   * Apply a theme of your choice from the ggthemes library
+   
+# Question 2
+
+Uh oh! It turns out your heaviest Adelie penguin was actually a very large lawn ornament.  Remove that data point from penguins data frame, and output a box plot of the masses of the penguins both before and after the modification.
+
