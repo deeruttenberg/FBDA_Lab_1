@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Dee Ruttenberg">
+<meta name="author" content="Dee Ruttenberg, AJ Lonski">
 <meta name="dcterms.date" content="2027-01-08">
 
 <title>MGCB_33500 – Lab 01: Prerequisites</title>
@@ -94,7 +94,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Author</div>
     <div class="quarto-title-meta-contents">
-             <p>Dee Ruttenberg </p>
+             <p>Dee Ruttenberg, AJ Lonski </p>
           </div>
   </div>
     
@@ -135,14 +135,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="why-github" class="level1">
 <h1>Why GitHub?</h1>
-<p>While 100% of survey respondents indicated having familiarity with R, only 25% indicated having familiarity with a version control tool like github. I want to take a brief moment to explain why this matters. While the main focus of our course will be on data analysis, we believe that, now more than ever, it’s important to not just think about how you’re analyzing your data, but how you’re storing and organizing your data too. However, so much less time is spent teaching students how to organize their data. A widely accepted framework for data organization is known as the FAIR Principles:</p>
+<p>While 100% of survey respondents indicated having familiarity with R, only 25% indicated having familiarity with a version control tool like Github. I want to take a brief moment to explain why this matters. While the main focus of our course will be on data analysis, we believe that, now more than ever, it’s important to not just think about how you’re analyzing your data, but how you’re storing and organizing your data too. However, so much less time is spent teaching students how to organize their data. A widely accepted framework for data organization is known as the <a href="https://www.gofair.foundation/fair-principles">FAIR Principles</a>:</p>
 <ul>
 <li>Findability</li>
 <li>Accessibility</li>
 <li>Interoperability</li>
 <li>Reusability</li>
 </ul>
-<p>When scientists strive to ensure that their data is transparent and reproducible, they leverage the best resource they have: each other. We also think that it makes them more thoughtful and organized scientists. While developing FAIR data will not be a major component of the the class, we hope that by doing your assignments on a Github repository, you will be able to evaluate how data is stored and organized, and apply those same principles to datasets of your own.</p>
+<p>When scientists strive to ensure that their data is transparent and reproducible, they leverage the best resource we have: each other. We also think that learning how to organize your data will help your organize your analyses, in the same way keeping a lab notebook does. While developing FAIR data will not be a major component of the the class, we hope that by doing your assignments on a Github repository, you will be able to evaluate how data is stored and organized, and apply those same principles to datasets of your own.</p>
 <section id="github" class="level2">
 <h2 class="anchored" data-anchor-id="github">GitHub</h2>
 <p>If you haven’t already, you’ll need to create an account on GitHub. You can do that at <a href="https://github.com/join">https://github.com/join</a>.</p>
@@ -363,15 +363,74 @@ F-statistic: 44.78 on 1 and 66 DF,  p-value: 5.709e-09</code></pre>
 <ul>
 <li>Color the boxes based on species instead of flipper length.</li>
 <li>Convert body mass from grams to kilograms</li>
-<li>Edit the colors of species to black, grey, and orange.</li>
 <li>Add a title.</li>
-<li>Rotate x-axis labels by 90 degrees and adjust their size for readability.</li>
 <li>Apply a theme of your choice from the ggthemes library</li>
 </ul>
 </section>
 <section id="question-2" class="level1">
 <h1>Question 2</h1>
 <p>Uh oh! It turns out your heaviest Adelie penguin was actually a very large lawn ornament. Remove that data point from penguins data frame, and output a box plot of the masses of the penguins both before and after the modification.</p>
+</section>
+<section id="question-3" class="level1">
+<h1>Question 3</h1>
+<p>Consider the following three data frames:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Creating datasets</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>exams <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">students =</span> <span class="fu">c</span>(<span class="st">"Maya"</span>, <span class="st">"Maya"</span>, <span class="st">"Liam"</span>, <span class="st">"Liam"</span>),</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">subject =</span> <span class="fu">c</span>(<span class="st">"Math"</span>, <span class="st">"Bio"</span>, <span class="st">"Math"</span>, <span class="st">"Bio"</span>),</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">score =</span> <span class="fu">c</span>(<span class="dv">91</span>, <span class="dv">88</span>, <span class="dv">79</span>, <span class="dv">85</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(exams)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  students subject score
+  &lt;chr&gt;    &lt;chr&gt;   &lt;dbl&gt;
+1 Maya     Math       91
+2 Maya     Bio        88
+3 Liam     Math       79
+4 Liam     Bio        85</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>sales <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">store =</span> <span class="fu">c</span>(<span class="st">"North"</span>, <span class="st">"North"</span>, <span class="st">"South"</span>, <span class="st">"South"</span>),</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric =</span> <span class="fu">c</span>(<span class="st">"revenue"</span>, <span class="st">"units_sold"</span>, <span class="st">"revenue"</span>, <span class="st">"units_sold"</span>),</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">2024</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">50000</span>, <span class="dv">1200</span>, <span class="dv">42000</span>, <span class="dv">950</span>),</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">2025</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">55000</span>, <span class="dv">1350</span>, <span class="dv">48000</span>, <span class="dv">1100</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sales)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 4
+  store metric     `2024` `2025`
+  &lt;chr&gt; &lt;chr&gt;       &lt;dbl&gt;  &lt;dbl&gt;
+1 North revenue     50000  55000
+2 North units_sold   1200   1350
+3 South revenue     42000  48000
+4 South units_sold    950   1100</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>candy <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">type =</span> <span class="fu">c</span>(<span class="st">"Gummy"</span>, <span class="st">"Hard"</span>, <span class="st">"Gummy"</span>, <span class="st">"Hard"</span>),</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">flavor =</span> <span class="fu">c</span>(<span class="st">"Strawberry"</span>, <span class="st">"Blueberry"</span>, <span class="st">"Mango"</span>, <span class="st">"Pineapple"</span>),</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">units_sold =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(candy)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 4 × 3
+  type  flavor     units_sold
+  &lt;chr&gt; &lt;chr&gt;           &lt;dbl&gt;
+1 Gummy Strawberry         20
+2 Hard  Blueberry          30
+3 Gummy Mango              40
+4 Hard  Pineapple          50</code></pre>
+</div>
+</div>
+<ul>
+<li><ol type="a">
+<li>Which of the following are in tidy format? Which aren’t?</li>
+</ol></li>
+<li><ol start="2" type="a">
+<li>Convert any of the data frames which are not in tidy format to tidy format.</li>
+</ol></li>
+</ul>
 </section>
 
 </main>

@@ -1,7 +1,7 @@
 ---
 title: "MGCB_33500 -- Lab 01: Prerequisites"
 subtitle: "Setting up in preparation for next week"
-author: Dee Ruttenberg 
+author: Dee Ruttenberg, AJ Lonski
 date: Jan. 8, 2027
 output: html_document
 ---
@@ -27,14 +27,14 @@ Many of you are already budding experts in acquiring your data; don't forget tha
 
 # Why GitHub?
 
-While 100% of survey respondents indicated having familiarity with R, only 25% indicated having familiarity with a version control tool like github.  I want to take a brief moment to explain why this matters. While the main focus of our course will be on data analysis, we believe that, now more than ever, it's important to not just think about how you're analyzing your data, but how you're storing and organizing your data too. However, so much less time is spent teaching students how to organize their data.  A widely accepted framework for data organization is known as the FAIR Principles:
+While 100% of survey respondents indicated having familiarity with R, only 25% indicated having familiarity with a version control tool like Github.  I want to take a brief moment to explain why this matters. While the main focus of our course will be on data analysis, we believe that, now more than ever, it's important to not just think about how you're analyzing your data, but how you're storing and organizing your data too. However, so much less time is spent teaching students how to organize their data.  A widely accepted framework for data organization is known as the [FAIR Principles](https://www.gofair.foundation/fair-principles):
 
 * Findability
 * Accessibility
 * Interoperability
 * Reusability
 
-When scientists strive to ensure that their data is transparent and reproducible, they leverage the best resource they have: each other.  We also think that it makes them more thoughtful and organized scientists. While developing FAIR data will not be a major component of the the class, we hope that by doing your assignments on a Github repository, you will be able to evaluate how data is stored and organized, and apply those same principles to datasets of your own.
+When scientists strive to ensure that their data is transparent and reproducible, they leverage the best resource we have: each other.  We also think that learning how to organize your data will help your organize your analyses, in the same way keeping a lab notebook does.  While developing FAIR data will not be a major component of the the class, we hope that by doing your assignments on a Github repository, you will be able to evaluate how data is stored and organized, and apply those same principles to datasets of your own.
 
 ## GitHub
 
@@ -159,12 +159,39 @@ Modify the above plot:
 
    * Color the boxes based on species instead of flipper length.
    * Convert body mass from grams to kilograms
-   * Edit the colors of species to black, grey, and orange.
    * Add a title.
-   * Rotate x-axis labels by 90 degrees and adjust their size for readability.
    * Apply a theme of your choice from the ggthemes library
    
 # Question 2
 
-Uh oh! It turns out your heaviest Adelie penguin was actually a very large lawn ornament.  Remove that data point from penguins data frame, and output a box plot of the masses of the penguins both before and after the modification.
+Uh oh! It turns out your heaviest Adelie penguin was actually a very large lawn ornament. Remove that data point from penguins data frame, and output a box plot of the masses of the penguins both before and after the modification.
 
+# Question 3
+
+Consider the following three data frames:
+
+```{r}
+#Creating datasets
+exams <- tibble(
+    students = c("Maya", "Maya", "Liam", "Liam"),
+    subject = c("Math", "Bio", "Math", "Bio"),
+    score = c(91, 88, 79, 85)
+)
+head(exams)
+sales <- tibble(
+  store = c("North", "North", "South", "South"),
+  metric = c("revenue", "units_sold", "revenue", "units_sold"),
+  `2024` = c(50000, 1200, 42000, 950),
+  `2025` = c(55000, 1350, 48000, 1100)
+)
+head(sales)
+candy <- tibble(
+    type = c("Gummy", "Hard", "Gummy", "Hard"),
+    flavor = c("Strawberry", "Blueberry", "Mango", "Pineapple"),
+    units_sold = c(20, 30, 40, 50)
+)
+head(candy)
+```
+
+   * a. Which of the following are in tidy format?  Which aren't? 
+   * b. Convert any of the data frames which are not in tidy format to tidy format.
